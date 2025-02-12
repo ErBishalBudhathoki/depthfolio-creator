@@ -17,8 +17,8 @@ function Box() {
 export function Scene() {
   return (
     <div className="fixed inset-0 z-0">
-      <Canvas dpr={[1, 2]} linear>
-        <PerspectiveCamera makeDefault position={[0, 0, 5]} />
+      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 5], fov: 75 }}>
+        <color attach="background" args={['#0a0a0a']} />
         <Suspense fallback={null}>
           <ambientLight intensity={1.5} />
           <directionalLight position={[10, 10, 5]} intensity={2} />
