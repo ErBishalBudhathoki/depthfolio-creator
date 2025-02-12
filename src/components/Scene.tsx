@@ -16,7 +16,7 @@ function Box() {
 
 export function Scene() {
   return (
-    <div className="scene-container">
+    <div className="fixed inset-0 z-0">
       <Canvas>
         <PerspectiveCamera makeDefault position={[0, 0, 5]} />
         <Suspense fallback={null}>
