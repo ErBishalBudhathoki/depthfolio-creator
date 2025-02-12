@@ -8,7 +8,7 @@ function Box() {
     <Float speed={1.4} rotationIntensity={1} floatIntensity={2}>
       <mesh>
         <boxGeometry args={[1, 1, 1]} />
-        <meshStandardMaterial color="#ffffff" />
+        <meshStandardMaterial color="#ffffff" roughness={0.2} metalness={0.8} />
       </mesh>
     </Float>
   );
@@ -17,11 +17,12 @@ function Box() {
 export function Scene() {
   return (
     <div className="fixed inset-0 z-0">
-      <Canvas>
+      <Canvas dpr={[1, 2]} linear>
         <PerspectiveCamera makeDefault position={[0, 0, 5]} />
         <Suspense fallback={null}>
-          <ambientLight intensity={0.5} />
-          <directionalLight position={[10, 10, 5]} intensity={1} />
+          <ambientLight intensity={1.5} />
+          <directionalLight position={[10, 10, 5]} intensity={2} />
+          <directionalLight position={[-10, -10, -5]} intensity={1} />
           <Box />
           <OrbitControls enableZoom={false} />
         </Suspense>
